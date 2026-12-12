@@ -25,7 +25,7 @@ def get_result():
     result.configure(text=calculator.show_result())
 
 
-result = CTkLabel(window, text="0", border_color="White")
+result = CTkLabel(window, text="0", border_color="White", font=("", 30))
 result.place(x=20, y=50)
 
 CTkButton(window, text="%", width=75, height=50, command=lambda: calc_send("%")).place(

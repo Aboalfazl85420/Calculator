@@ -12,7 +12,7 @@ class Calculator:
 # after user click the buttons numbers save in this variable.
  
     def __init__(self):
-        self.operator = "0"
+        self.operator = ""
 
 # with this method i get buttons values and do some computations on it depends on the value
     def get_number(self, operator):
@@ -20,10 +20,10 @@ class Calculator:
         match operator:
             case "¹⁄ₓ":
                 try:
-                    if len(self.operator):
+                    if len(str(self.operator)):
                         self.operator = 1 / float(self.operator)
                 except ZeroDivisionError:
-                    messagebox.showerror(f"can't div by 0")
+                    messagebox.showerror(f"")
             case "CE":
                 self.operator = ""
             case "C":
@@ -32,26 +32,27 @@ class Calculator:
                 self.backspace()
             case "x²":
                 try:
-                    if len(self.operator):
+                    if len(str(self.operator)):
                         self.operator = math.pow(float(self.operator), 2)
                 except ZeroDivisionError:
-                    messagebox.showerror(f"can't div by 0")
+                    messagebox.showerror(f"")
             case "²√x":
                 try:
-                    if len(self.operator):
+                    if len(str(self.operator)):
                         self.operator = math.sqrt(float(self.operator))
                 except ZeroDivisionError:
-                    messagebox.showerror(f"can't div by 0")
+                    messagebox.showerror(f"")
             case "+/-":
                 try:
-                    if len(self.operator):
+                    if len(str(self.operator)):
                         self.operator = math.copysign(
                         math.fabs(float(self.operator)), -float(self.operator)
                     )
                 except ZeroDivisionError:
-                    messagebox.showerror(f"can't div by 0")
+                    messagebox.showerror(f"")
             case _:
-                self.operator += operator
+                self.operator = str(self.operator)
+                self.operator += str(operator)
         self.show_result()
 
 
@@ -70,7 +71,7 @@ class Calculator:
             self.operator = str(eval(self.operator))
             self.show_result()
         except ZeroDivisionError:
-            messagebox.showerror(f"can't div by 0")
+            messagebox.showerror(f"")
 
 
 # with this method i return the last value in the calculator
