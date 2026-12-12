@@ -1,0 +1,1 @@
+just train calculator project
