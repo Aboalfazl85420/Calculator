@@ -5,6 +5,8 @@ Author: ALDA 1405.9.20
 from customtkinter import *
 from calc import Calculator
 
+# this part is just for UI and here is nothing to write home about
+
 calculator = Calculator()
 window = CTk()
 

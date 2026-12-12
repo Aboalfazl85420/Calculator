@@ -7,11 +7,16 @@ import math
 
 
 class Calculator:
+    """this class is the logic of the calculator"""
+
+# after user click the buttons numbers save in this variable.
+ 
     def __init__(self):
         self.operator = "0"
 
+# with this method i get buttons values and do some computations on it depends on the value
     def get_number(self, operator):
-        """this function will get_number by send numbers and op to Calculator"""
+        """this method will get_number by send numbers and op to Calculator"""
         match operator:
             case "¹⁄ₓ":
                 try:
@@ -49,17 +54,26 @@ class Calculator:
                 self.operator += operator
         self.show_result()
 
+
+# with slicing i remove the last char with this method
     def backspace(self) -> str:
+        """ths method will delete the last char"""
         self.operator = str(self.operator)    
         self.operator = self.operator[: len(self.operator) - 1]
         self.show_result()
 
+
+# with using eval i calculate the value
     def calc(self) -> str:
+        """this method will calculate"""
         try:
             self.operator = str(eval(self.operator))
             self.show_result()
         except ZeroDivisionError:
             messagebox.showerror(f"can't div by 0")
 
+
+# with this method i return the last value in the calculator
     def show_result(self):
+        """this method will show the current value in calculator"""
         return self.operator
